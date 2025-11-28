@@ -1,132 +1,141 @@
-# MERN E-Commerce Backend API
+MERN E-Commerce Backend API
+A robust and scalable backend API built with Node.js and Express.js for e-commerce applications. It features secure JWT-based user authentication, user role management, full product CRUD operations with pagination and filtering, input validation for safe data handling, and global error handling middleware. Developed using an in-memory database to ease development and testing.
 
-A scalable Node.js/Express backend for e-commerce applications with JWT authentication, user management, product CRUD operations, input validation, and comprehensive error handling. Uses in-memory database for development.
+🚀 Key Features
+Secure user authentication using JWT and bcrypt hashing
 
-## 🚀 Features
+Role-based user access control (default role: customer)
 
-- **User Authentication**: JWT-based register/login with bcrypt password hashing
-- **Role-based Access**: User roles (customer by default)
-- **Product Management**: Full CRUD with pagination and category filtering
-- **Input Validation**: express-validator for secure form handling
-- **Error Handling**: Global 404 and error middleware
-- **Modern ES6 Modules**: Clean import/export syntax
+Product management including creation, reading, updating, and deletion with support for pagination and category filters
 
-## 📁 Project Structure
+Input validation implemented via express-validator for endpoint security
+
+Centralized error handling, including a 404 handler middleware
+
+Modern ES6 module syntax for better code management
+
+📁 Project Layout
+
 restaurant-api/
 ├── node_modules/
-├── .env                   
-├── package.json
-├── .gitignore
-├── README.md
-├── config/               
-│   ├── appConfig.js
-│   └── dbConfig.js
+├── .env                   # Environment variables
+├── package.json           # Project metadata and dependencies
+├── .gitignore             
+├── README.md             
+├── config/                
+│   ├── appConfig.js        # Application configurations
+│   └── dbConfig.js         # Database configurations
 ├── src/
-    ├── server.js            
-    ├── app.js                
-    ├── models/               
-    ├── middleware/           
-    │   ├── auth.js
-    │   ├── logger.js
-    │   ├── 404handler.js
-    │   └── errorHandler.js
-    ├── database/             
-    │   └── memory.js
-    ├── routes/             
-    │   ├── authRoutes.js
-    │   ├── customerRoutes.js
-    │   ├── menuRoutes.js
-    │   └── orderRoutes.js
-    └── controllers/          
-        ├── authController.js
-        ├── customerController.js
-        ├── menuController.js
-        └── orderController.js
+│   ├── server.js           # Server entry point
+│   ├── app.js              # Express app setup and middleware
+│   ├── models/             # Data models
+│   ├── middleware/         # Custom middleware (auth, logger, error handlers)
+│   │   ├── auth.js
+│   │   ├── logger.js
+│   │   ├── 404handler.js
+│   │   └── errorHandler.js
+│   ├── database/
+│   │   └── memory.js       # In-memory database for development
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── customerRoutes.js
+│   │   ├── productRoutes.js
+│   │   └── orderRoutes.js
+│   └── controllers/
+│       ├── authController.js
+│       ├── customerController.js
+│       ├── productController.js
+│       └── orderController.js
+🛠 Technology Stack
+Node.js with ES6 modules
 
-## 🛠️ Tech Stack
+Express.js framework
 
-Node.js (ES6 modules)
-├── Express.js
-├── jsonwebtoken (JWT)
-├── bcryptjs (password hashing)
-├── express-validator
-├── dotenv (env vars)
-└── In-memory database (for dev)
+JSON Web Tokens (JWT) for authentication
 
-## 🚀 Quick Start
+bcryptjs for password hashing
 
-1. **Clone & Install**
+express-validator for validating inputs
 
-2. **Environment Setup**
-Create `.env`:
+dotenv for managing environment variables
 
-2. **Environment Setup**
-Create `.env`:
-Server runs on `http://localhost:8080`
+In-memory database for easy setup during development
 
-## 📖 API Endpoints
+🚀 Getting Started
+Clone the repository and install dependencies:
 
-### Authentication
-| Method | Endpoint       | Description              | Auth Required |
-|--------|----------------|--------------------------|---------------|
-| POST   | `/api/users/register` | Create new user     | No [file:72] |
-| POST   | `/api/users/login`    | Get JWT token        | No [file:72] |
 
-### Products
-| Method | Endpoint            | Description                     | Auth |
-|--------|---------------------|---------------------------------|------|
-| POST   | `/api/products`     | Create product                  | ? [file:71] |
-| GET    | `/api/products`     | List products (?page=1&limit=5&category=electronics) | No |
-| PUT    | `/api/products/:id` | Update product                  | ? |
-| DELETE | `/api/products/:id` | Delete product                  | ? |
+git clone <repository-url>
+cd restaurant-api
+npm install
+Create a .env file in the root directory with the following content:
 
-## 🔐 Authentication Flow
 
-1. **Register**: `POST /api/users/register` → Returns user object
-2. **Login**: `POST /api/users/login` → Returns JWT token
-3. **Protected Routes**: Add header `Authorization: Bearer <token>` [file:70]
+PORT=8080
+JWT_SECRET=your_jwt_secret_key
+Start the development server:
 
-## 🧪 Testing
-Test register
-curl -X POST http://localhost:8080/api/users/register
--H "Content-Type: application/json"
+npm run dev
+The server will run at http://localhost:8080.
+
+📖 API Endpoints
+Authentication
+Method	Endpoint	Description	Auth Required
+POST	/api/users/register	Register a new user	No
+POST	/api/users/login	User login, returns JWT token	No
+Products
+Method	Endpoint	Description	Auth Required
+POST	/api/products	Create a new product	Yes
+GET	/api/products	List products with optional pagination and category filtering	No
+PUT	/api/products/:id	Update product details	Yes
+DELETE	/api/products/:id	Delete a product	Yes
+🔐 Authentication Workflow
+Register with POST /api/users/register to create an account.
+
+Login with POST /api/users/login to receive an access token.
+
+For protected routes (product creation, update, deletion), include the header:
+Authorization: Bearer <JWT_TOKEN>.
+
+🧪 Testing with curl
+Register a user:
+
+
+curl -X POST http://localhost:8080/api/users/register \
+-H "Content-Type: application/json" \
 -d '{"name":"John","email":"john@example.com","password":"123456"}'
+Login a user:
 
-Test login
-curl -X POST http://localhost:5000/api/users/login
--H "Content-Type: application/json"
+curl -X POST http://localhost:8080/api/users/login \
+-H "Content-Type: application/json" \
 -d '{"email":"john@example.com","password":"123456"}'
+📝 Development Scripts
+Add in package.json:
 
-
-## 📝 Development Scripts
-
-Add to `package.json`:
-
+json
 {
-"scripts": {
-"start": "node server.js",
-"dev": "nodemon server.js"
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  }
 }
-}
+⚠ Production Recommendations
+Swap out the in-memory database with MongoDB using Mongoose.
 
+Implement rate limiting to prevent abuse.
 
-## ⚠️ Production Notes
+Use Redis to manage user sessions.
 
-- Replace `memory.js` with MongoDB/Mongoose
-- Add rate limiting
-- Use Redis for sessions
-- Deploy with PM2/Docker
+Deploy with process managers like PM2 or containerize with Docker.
 
-## 🤝 Contributing
+🤝 Contribution Guidelines
+Fork the repo.
 
-1. Fork repository
-2. Create feature branch
-3. Add tests
-4. Submit PR
+Make a feature branch.
 
-## 📄 License
+Add tests for new features.
 
-MIT License
+Submit a pull request.
 
-
-
+📄 License
+This project is licensed under the MIT License.
